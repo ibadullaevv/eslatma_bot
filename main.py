@@ -108,6 +108,8 @@ async def main() -> None:
     await init_db()
     start_scheduler()
     await restore_jobs(bot)
+    # Polling ishlashi uchun avval o'rnatilgan webhook o'chiriladi
+    await bot.delete_webhook(drop_pending_updates=False)
     await dp.start_polling(bot)
 
 
